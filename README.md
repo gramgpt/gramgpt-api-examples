@@ -71,6 +71,15 @@ Every `launch_*` tool takes `dry_run`, `skip_unavailable`, `queue_if_busy`, `tag
 `external_id`. Send an `Idempotency-Key` on POSTs so a retry never runs a tool twice.
 Limit: 100 requests/minute per key, `429` comes with `Retry-After`.
 
+## Guides per module (RU)
+
+Setup logic plus a script with ready configs:
+[neurocommenting](https://github.com/gramgpt/telegram-neurocommenting) ·
+[neurochatting](https://github.com/gramgpt/telegram-neurochatting) ·
+[mass reactions & masslooking](https://github.com/gramgpt/telegram-mass-reactions) ·
+[parsers](https://github.com/gramgpt/telegram-parser) ·
+[account warm-up](https://github.com/gramgpt/telegram-account-warmup)
+
 ## Claude Code plugin
 
 The MCP server plus a skill with the full tool map:
