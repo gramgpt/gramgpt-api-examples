@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gramgpt": {
+      "url": "https://gramgpt.io/mcp/",
+      "headers": { "Authorization": "Bearer ggk_live_..." }
+    }
+  }
+}

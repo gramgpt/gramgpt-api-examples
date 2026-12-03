@@ -1,0 +1,4 @@
+# ~/.codex/config.toml
+[mcp_servers.gramgpt]
+url = "https://gramgpt.io/mcp/"
+http_headers = { "Authorization" = "Bearer ggk_live_...", "X-Client" = "gramgpt-codex" }

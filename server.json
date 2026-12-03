@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gramgpt/gramgpt",
+  "title": "GramGPT",
+  "description": "Telegram accounts at scale: AI comments, DMs, inviting, warmup, parsers, account marketplace.",
+  "version": "1.0.0",
+  "websiteUrl": "https://gramgpt.io/api/v1/docs/",
+  "repository": {
+    "url": "https://github.com/gramgpt/gramgpt-api-examples",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://gramgpt.io/mcp/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer ggk_live_... from Settings → API keys at gramgpt.io (or sign in via OAuth)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

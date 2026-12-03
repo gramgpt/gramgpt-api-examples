@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gramgpt": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://gramgpt.io/mcp/",
+               "--header", "Authorization:${GRAMGPT_AUTH}"],
+      "env": { "GRAMGPT_AUTH": "Bearer ggk_live_..." }
+    }
+  }
+}
