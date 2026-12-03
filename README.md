@@ -26,16 +26,46 @@ work without either.
 |---|---|
 | [`curl/quickstart.sh`](curl/quickstart.sh) | profile, accounts, tool catalog, a dry-run launch |
 | [`python/quickstart.py`](python/quickstart.py) | stdlib only: dry-run warm-up on two accounts, `--launch` runs it and waits for the result |
+| [`python/modules.py`](python/modules.py) | every module below from one CLI, dry run by default |
+| [`python/task_control.py`](python/task_control.py) | list, pause, resume, add targets, change config, cancel; your AI prompts |
+| [`python/shop.py`](python/shop.py) | read-only: accounts on sale per country, proxy catalog and price |
 | [`python/webhook_receiver.py`](python/webhook_receiver.py) | `task.completed` / `dm.received` / `keyword.matched` with signature check and dedupe |
 | [`mcp/`](mcp) | configs for Claude Code, Claude Desktop, Codex, Cursor |
 | [`server.json`](server.json) | the entry in the [MCP Registry](https://registry.modelcontextprotocol.io) |
-| [`check_endpoints.py`](check_endpoints.py) | fails if an example calls a path the live spec doesn't have |
+| [`check_endpoints.py`](check_endpoints.py) | fails if an example drifts from the live spec: paths, tools, fields, enums |
 
 ```bash
 export GRAMGPT_API_KEY=ggk_live_...
-python3 python/quickstart.py            # dry run, starts nothing
-python3 python/quickstart.py --launch   # real launch
+python3 python/quickstart.py                          # dry run, starts nothing
+python3 python/modules.py                             # list module examples
+python3 python/modules.py neuro_commenting 101 102    # dry run on accounts 101, 102
+python3 python/modules.py neuro_commenting 101 102 --launch
 ```
+
+## Modules
+
+| Example | Tool | What it does |
+|---|---|---|
+| `warming` | `launch_warming` | warm-up: reading, light actions; reactions and joins off |
+| `check_spamblock` | `launch_account_op` | asks @SpamBot whether each account is limited |
+| `bulk_join` | `launch_bulk_join` | joins a list of channels and chats |
+| `neuro_commenting` | `launch_neuro_commenting` | AI comments under new posts of channels |
+| `neuro_chatting` | `launch_neuro_chatting` | AI messages in group chats |
+| `keyword_watch` | `launch_neuro_chatting` | watches chats for keywords, posts nothing; matches come as `keyword.matched` |
+| `neuro_dialogs` | `launch_neuro_dialogs` | AI answers incoming DMs |
+| `neuro_shilling_preflight` | `launch_neuro_shilling_preflight` | which chats fit NeuroShilling, no joins |
+| `mass_react` | `launch_mass_react` | reactions to messages in groups and to comments in channels' discussion groups — never to channel posts |
+| `mass_looking` | `launch_mass_looking` | views (and sometimes likes) stories of chat members |
+| `dm_broadcast` | `launch_spam_pm` | message chain to a list of users, spintax |
+| `group_broadcast` | `launch_group_spammer` | message chain into chats |
+| `inviter_preflight` → `inviter` | `launch_inviter_preflight`, `launch_inviter` | checks rights and targets, then invites into your channel or group |
+| `parse_channels` / `parse_members` / `parse_commenters` | `launch_parsing` | channels by keywords; chat members; people commenting under posts |
+| `check_links` / `check_channels` / `check_numbers` | `launch_check_*` | live links; channel size and activity; numbers with Telegram |
+
+Left out on purpose — they spend money or can't be undone, so read the docs first:
+buying accounts and proxies, the paid channel-database search, `delete_accounts`,
+and `launch_account_op` ops other than `check_spamblock` (`reset_sessions` can kill
+fresh tdata accounts). NeuroShilling itself needs a scenario set up in the panel.
 
 Every `launch_*` tool takes `dry_run`, `skip_unavailable`, `queue_if_busy`, `tags` and
 `external_id`. Send an `Idempotency-Key` on POSTs so a retry never runs a tool twice.
