@@ -22,7 +22,8 @@ EXAMPLES = {
     # ── Accounts ─────────────────────────────────────────────────────────────
     "warming": ("launch_warming", {
         "duration_minutes": 60,
-        "config": {"warming_intensity": "careful", "enable_reactions": False, "enable_groups": False},
+        "config": {"warming_intensity": "careful", "enable_reactions": False, "enable_groups": False,
+                   "enable_contact_sync": False, "enable_use_saved_messages": False},
     }, "warm-up: reading channels and light actions, no reactions or joins"),
     "check_spamblock": ("launch_account_op", {
         "op": "check_spamblock",
